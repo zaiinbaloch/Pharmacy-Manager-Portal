@@ -1,0 +1,60 @@
+{
+  "name": "pharmacy-manager",
+  "version": "1.0.0",
+  "description": "Pharmacy / Medical Store Management System",
+  "main": "main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "start": "electron .",
+    "build": "vite build && electron-builder --win"
+  },
+  "keywords": [
+    "electron",
+    "pos",
+    "pharmacy"
+  ],
+  "author": "HUZ",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "electron": "^42.4.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "lucide-react": "^1.20.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sqlite3": "^6.0.1"
+  },
+  "build": {
+    "appId": "com.huz.pharmacymanager",
+    "productName": "Pharmacy Manager",
+    "copyright": "© 2026 HUZ. All rights reserved.",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "branding.js",
+      "db/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pharmacy Manager"
+    }
+  }
+}
